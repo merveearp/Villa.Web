@@ -1,0 +1,56 @@
+﻿@model UpdateContactDto
+@{
+    ViewData["Title"] = "İletişim Bilgisi Güncelle";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+        <div class="row page-titles mx-0">
+            <div class="col-sm-6 p-md-0">
+                <div class="welcome-text">
+                    <h4>@ViewData["Title"]</h4>
+                    <p class="mb-0">Mevcut iletişim bilgilerini buradan güncelleyebilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="icon-pencil"></i> İletişim Bilgisi Güncelle
+                        </h5>
+                    </div>
+
+                    <div class="card-body">
+                        <form asp-controller="Contact" asp-action="UpdateContact" method="post">
+                            <input type="hidden" asp-for="Id" />
+
+                            <div class="form-group mb-3">
+                                <label><i class="icon-phone"></i> Telefon Numarası</label>
+                                <input asp-for="Phone" class="form-control" />
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label><i class="icon-envelope"></i> E-posta Adresi</label>
+                                <input asp-for="Email" class="form-control" />
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label><i class="icon-location-pin"></i> Harita URL</label>
+                                <input asp-for="MapUrl" class="form-control" />
+                            </div>
+
+                            <button type="submit" class="btn btn-warning">
+                                <i class="icon-refresh"></i> Güncelle
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary ms-2">Geri Dön</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

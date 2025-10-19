@@ -1,0 +1,99 @@
+﻿
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+
+<html lang="en">
+<style>
+    .content-body {
+        padding-top: 90px; /* üst header’la çakışmayı önler */
+    }
+
+    table img {
+        transition: transform 0.2s ease;
+    }
+
+        table img:hover {
+            transform: scale(1.1);
+        }
+</style>
+
+@await Component.InvokeAsync("_AdminHead");
+
+<body>
+
+    <!--*******************
+        Preloader start
+    ********************-->
+ @await Component.InvokeAsync("_AdminPreloader");
+    <!--*******************
+        Preloader end
+    ********************-->
+    <!--**********************************
+        Main wrapper start
+    ***********************************-->
+ <div id="main-wrapper">
+
+        <!--**********************************
+            Nav header start
+        ***********************************-->
+ @await Component.InvokeAsync("_AdminNavHeader");
+        <!--**********************************
+            Nav header end
+        ***********************************-->
+        <!--**********************************
+            Header start
+        ***********************************-->
+  @await Component.InvokeAsync("_AdminHeader");
+       
+        <!--**********************************
+            Header end ti-comment-alt
+        ***********************************-->
+        <!--**********************************
+            Sidebar start
+        ***********************************-->
+  @await Component.InvokeAsync("_AdminSideBar");
+       
+        <!--**********************************
+            Sidebar end
+        ***********************************-->
+        <!--**********************************
+            Content body start
+        ***********************************-->
+<div class="content-body" style="margin-left:0; padding:0; width:100%;">
+    <div class="container-fluid p-0">
+        @RenderBody()
+    </div>
+</div>
+        <!--**********************************
+            Content body end
+        ***********************************-->
+
+        <!--**********************************
+            Footer start
+        ***********************************-->
+  @await Component.InvokeAsync("_AdminFooter");
+        <!--**********************************
+            Footer end
+        ***********************************-->
+        <!--**********************************
+           Support ticket button start
+        ***********************************-->
+        <!--**********************************
+           Support ticket button end
+        ***********************************-->
+    </div>
+    <!--**********************************
+        Main wrapper end
+    ***********************************-->
+    <!--**********************************
+        Scripts
+    ***********************************-->
+    <!-- Required vendors -->
+
+@await Component.InvokeAsync("_AdminScripts");
+
+</body>
+
+</html>
