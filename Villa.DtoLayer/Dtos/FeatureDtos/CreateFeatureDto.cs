@@ -15,5 +15,7 @@ namespace Villa.DtoLayer.Dtos.FeatureDtos
         public string Contract { get; set; }
         public string Payment { get; set; }
         public string Safety { get; set; }
+
+
     }
 }

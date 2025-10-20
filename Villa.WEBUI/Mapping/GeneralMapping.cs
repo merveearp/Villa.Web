@@ -7,6 +7,7 @@ using Villa.DtoLayer.Dtos.FeatureDtos;
 using Villa.DtoLayer.Dtos.MessageDtos;
 using Villa.DtoLayer.Dtos.ProductDtos;
 using Villa.DtoLayer.Dtos.QuestDtos;
+using Villa.DtoLayer.Dtos.SubHeaderDtos;
 using Villa.DtoLayer.Dtos.VideoDtos;
 using Villa.EntityLayer.Entities;
 
@@ -52,6 +53,9 @@ namespace Villa.WEBUI.Mapping
             CreateMap<UpdateVideoDto  , Video>().ReverseMap();
             CreateMap<CreateVideoDto  , Video>().ReverseMap();
 
+            CreateMap<ResultSubHeaderDto, SubHeader>().ReverseMap();
+            CreateMap<UpdateSubHeaderDto, SubHeader>().ReverseMap();
+            CreateMap<CreateSubHeaderDto, SubHeader>().ReverseMap();
         }
     }
 }

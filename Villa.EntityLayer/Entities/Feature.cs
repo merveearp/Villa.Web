@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Villa.EntityLayer.Entities
 {
-    public class Feature :BaseEntity
+    public class Feature : BaseEntity
     {
         public string ImageUrl { get; set; }
         public string Title { get; set; }
@@ -15,6 +15,7 @@ namespace Villa.EntityLayer.Entities
         public string Contract { get; set; }
         public string Payment { get; set; }
         public string Safety { get; set; }
-        
+
+
     }
 }

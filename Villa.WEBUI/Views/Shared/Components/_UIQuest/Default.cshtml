@@ -1,0 +1,30 @@
+﻿@model List<ResultQuestDto>
+
+<div class="accordion" id="accordionExample">
+    @foreach (var item in Model)
+    {
+        var collapseId = "collapse" + item.Id.ToString();
+        var headingId = "heading" + item.Id.ToString();
+
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="@headingId">
+                <button class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#@collapseId"
+                        aria-expanded="false"
+                        aria-controls="@collapseId">
+                    @item.Question
+                </button>
+            </h2>
+            <div id="@collapseId"
+                 class="accordion-collapse collapse"
+                 aria-labelledby="@headingId"
+                 data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                    @Html.Raw(item.Answer)
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,92 @@
+﻿@model UpdateMessageDto
+@{
+    ViewData["Title"] = "Mesaj Detayı";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+
+        <!-- Başlık -->
+        <div class="row page-titles mx-0 align-items-center">
+            <div class="col-sm-6 p-md-0">
+                <div class="welcome-text">
+                    <h4 class="text-primary">@ViewData["Title"]</h4>
+                    <p class="mb-0">Ziyaretçi tarafından gönderilen mesajın detayları</p>
+                </div>
+            </div>
+            <div class=" text-sm-end">
+                <a asp-controller="Message" asp-action="Index" class="btn btn-secondary btn-sm d-inline-flex align-items-center justify-content-end" style="gap:6px; min-width:110px;">
+                    <i class="icon-arrow-left"></i>
+                    <span class="ms-auto">Geri Dön</span>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Mesaj Detay Kartı -->
+        <div class="card shadow-sm border-0" style="border-radius:14px;">
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold text-dark mb-3">
+                    <i class="icon-user text-primary me-2"></i> @Model.FullName
+                </h5>
+
+                <p class="text-muted mb-2">
+                    <i class="icon-envelope text-secondary me-2"></i> @Model.Email
+                </p>
+
+                <p class="text-muted mb-4">
+                    <i class="icon-clock text-secondary me-2"></i>
+                    @Model.MessageDate.ToString("dd MMMM yyyy - HH:mm")
+                </p>
+
+                <hr />
+
+                <div class="mb-4">
+                    <h6 class="fw-bold text-uppercase text-primary">
+                        <i class="icon-doc me-2"></i> Konu:
+                    </h6>
+                    <p>@Model.Subject</p>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-uppercase text-primary mb-2">
+                        <i class="icon-speech me-2"></i> Mesaj İçeriği:
+                    </h6>
+                    <div class="p-3 bg-light rounded shadow-sm">
+                        <p class="mb-0">@Model.MessageContent</p>
+                    </div>
+                </div>
+
+                <div class="text-end mt-4">
+                    <button type="button" class="btn btn-danger btn-sm"
+                            onclick="deleteMessage('@Model.Id', '@Model.FullName', '@Model.Subject')">
+                        <i class="icon-trash"></i> Sil
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- SweetAlert -->
+<script>
+    function deleteMessage(id, name, subject) {
+        Swal.fire({
+            title: `${name} isimli kişinin '${subject}' konulu mesajını silmek istiyor musunuz?`,
+            text: "Bu işlem geri alınamaz!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Evet, sil!",
+            cancelButtonText: "İptal"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "/Message/DeleteMessage/" + id;
+            }
+        });
+    }
+</script>

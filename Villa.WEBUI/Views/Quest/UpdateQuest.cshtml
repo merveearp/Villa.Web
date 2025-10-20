@@ -1,0 +1,62 @@
+﻿@model UpdateQuestDto
+@{
+    ViewData["Title"] = "Soru Güncelle";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+
+        <!-- Başlık -->
+        <div class="row page-titles mx-0 align-items-center justify-content-between">
+            <div class="col-md-6">
+                <div class="welcome-text">
+                    <h4 class="text-primary mb-0">@ViewData["Title"]</h4>
+                    <p class="mb-0">Mevcut bir soruyu ve cevabını düzenleyebilirsiniz.</p>
+                </div>
+            </div>
+            <div class="text-end">
+                <a asp-controller="Quest" asp-action="Index" class="btn btn-secondary btn-sm">
+                    <i class="icon-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+        </div>
+
+        <!-- Form Kartı -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <form asp-controller="Quest" asp-action="UpdateQuest" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="row g-3">
+
+                        <!-- Soru -->
+                        <div class="col-12">
+                            <label asp-for="Question" class="form-label fw-semibold"></label>
+                            <input asp-for="Question" class="form-control" placeholder="Soru metnini güncelleyiniz..." />
+                            <span asp-validation-for="Question" class="text-danger"></span>
+                        </div>
+
+                        <!-- Cevap -->
+                        <div class="col-12">
+                            <label asp-for="Answer" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Answer" class="form-control" rows="5" placeholder="Cevap metnini güncelleyiniz..."></textarea>
+                            <span asp-validation-for="Answer" class="text-danger"></span>
+                        </div>
+
+                        <!-- Butonlar -->
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-warning px-4">
+                                <i class="icon-check"></i> Güncelle
+                            </button>
+                            <a asp-controller="Quest" asp-action="Index" class="btn btn-secondary px-4">
+                                <i class="icon-close"></i> İptal
+                            </a>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

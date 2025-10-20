@@ -1,0 +1,60 @@
+﻿@model CreateMessageDto
+@{
+    ViewData["Title"] = "Yeni Mesaj Oluştur";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+
+        <div class="row page-titles mx-0 align-items-center">
+            <div class="col-sm-6 p-md-0">
+                <div class="welcome-text">
+                    <h4 class="text-primary">@ViewData["Title"]</h4>
+                    <p class="mb-0">Yeni bir mesaj ekleyebilirsiniz (test veya demo amaçlı).</p>
+                </div>
+            </div>
+            <div class="col-sm-6 text-sm-end">
+                <a asp-controller="Message" asp-action="Index" class="btn btn-secondary btn-sm">
+                    <i class="icon-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <form asp-controller="Message" asp-action="CreateMessage" method="post">
+
+                            <div class="mb-3">
+                                <label class="form-label"><i class="icon-user text-primary"></i> Ad Soyad</label>
+                                <input asp-for="FullName" class="form-control" placeholder="Ad Soyad giriniz" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label"><i class="icon-envelope text-primary"></i> E-posta</label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="ornek@mail.com" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label"><i class="icon-doc text-primary"></i> Konu</label>
+                                <input asp-for="Subject" class="form-control" placeholder="Mesaj konusu..." required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label"><i class="icon-speech text-primary"></i> Mesaj İçeriği</label>
+                                <textarea asp-for="MessageContent" class="form-control" rows="5" placeholder="Mesajınızı yazın..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="icon-check"></i> Gönder
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,114 @@
+﻿@model UpdateDealDto
+@{
+    ViewData["Title"] = "Teklif Güncelle";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+
+        <div class="row page-titles mx-0">
+            <div class="col-sm-6 p-md-0">
+                <div class="welcome-text">
+                    <h4>@ViewData["Title"]</h4>
+                    <p class="mb-0">Mevcut villa teklifini buradan güncelleyebilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="icon-pencil"></i> Teklif Güncelleme Formu
+                        </h5>
+                    </div>
+
+                    <div class="card-body">
+                        <form asp-controller="Deal" asp-action="UpdateDeal" method="post">
+                            <input type="hidden" asp-for="Id" />
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label><i class="icon-home"></i> Tip</label>
+                                    <input asp-for="Type" class="form-control" />
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label><i class="icon-pencil"></i> Başlık</label>
+                                    <input asp-for="Title" class="form-control" />
+                                </div>
+
+                                <!-- Görsel URL + Önizleme -->
+                                <div class="col-md-6 mb-3">
+                                    <label><i class="icon-picture"></i> Görsel URL</label>
+                                    <input asp-for="ImageUrl" id="imageInput" class="form-control" oninput="previewImage()" />
+                                    <div class="mt-2 text-center">
+                                        <img id="imagePreview" src="@Model.ImageUrl" alt="Önizleme"
+                                             style="max-height:150px; border-radius:8px; object-fit:cover; display:@(string.IsNullOrEmpty(Model.ImageUrl) ? "none" : "block");" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label><i class="icon-grid"></i> Oda Sayısı</label>
+                                    <input asp-for="RoomCount" type="number" class="form-control" />
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label><i class="icon-size-fullscreen"></i> Metrekare</label>
+                                    <input asp-for="Square" class="form-control" />
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label><i class="icon-layers"></i> Kat</label>
+                                    <input asp-for="Floor" class="form-control" />
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label><i class="icon-directions"></i> Otopark Alanı Var mı?</label>
+                                    <select asp-for="HasParkingArea" class="form-control">
+                                        <option value="true">Var</option>
+                                        <option value="false">Yok</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label><i class="icon-credit-card"></i> Ödeme Türü</label>
+                                    <input asp-for="PaymentType" class="form-control" />
+                                </div>
+
+                                <div class="col-12 mb-3">
+                                    <label><i class="icon-doc"></i> Açıklama</label>
+                                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning">
+                                <i class="icon-refresh"></i> Güncelle
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary ms-2">Geri Dön</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Görsel Önizleme Script -->
+<script>
+    function previewImage() {
+        const input = document.getElementById('imageInput');
+        const preview = document.getElementById('imagePreview');
+        const url = input.value.trim();
+
+        if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+            preview.src = url;
+            preview.style.display = 'block';
+        } else {
+            preview.style.display = 'none';
+        }
+    }
+</script>

@@ -1,7 +1,10 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using MongoDB.Bson;
 using MongoDB.Driver;
 using System.Reflection;
 using Villa.DataAccessLayer.Context;
+using Villa.EntityLayer.Entities;
 using Villa.WebUI.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,7 +20,11 @@ builder.Services.AddDbContext<VillaContext>(option =>
 });
 
 
+builder.Services.AddIdentity<AppUser,AppRole>().AddEntityFrameworkStores<VillaContext>();
+
+builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 builder.Services.AddControllersWithViews();
+
 
 var app = builder.Build();
 

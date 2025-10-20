@@ -1,0 +1,33 @@
+﻿@model List<ResultVideoDto>
+@*
+   _UIVideo
+*@
+
+  <div class="video section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 offset-lg-4">
+          <div class="section-heading text-center">
+            <h6>| Video </h6>
+            <h2>Daha Yakından Gör & Farkı Hisset</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-content">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+          @foreach (var item in Model)
+              { 
+                  <div class="video-frame">            
+            <img src="~/UI/assets/images/video-frame.jpg" alt="">
+            <a href="@item.VideoUrl" target="_blank"><i class="fa fa-play"></i></a>
+                    </div>
+                }
+        </div>
+      </div>
+    </div>
+  </div>

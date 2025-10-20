@@ -1,0 +1,120 @@
+﻿@model UpdateProductDto
+@{
+    ViewData["Title"] = "Mülkiyet Güncelle";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+
+        <!-- Başlık -->
+        <div class="row page-titles mx-0 align-items-center">
+            <div class="col-sm-6 p-md-0">
+                <div class="welcome-text">
+                    <h4 class="text-primary">@ViewData["Title"]</h4>
+                    <p class="mb-0">Seçilen mülkiyet bilgilerini güncelleyebilirsiniz.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 text-sm-end">
+                <a asp-controller="Product" asp-action="Index" class="btn btn-secondary btn-sm">
+                    <i class="icon-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+        </div>
+
+        <!-- Form Kartı -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <form asp-controller="Product" asp-action="UpdateProduct" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-3">
+                        <!-- Başlık -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Başlık</label>
+                            <input asp-for="Title" class="form-control" placeholder="Mülkiyet başlığı" required />
+                        </div>
+
+                        <!-- Kategori -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Kategori</label>
+                            <input asp-for="Category" class="form-control" placeholder="Kategori" required />
+                        </div>
+
+                        <!-- Fiyat -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fiyat (₺)</label>
+                            <input asp-for="Price" class="form-control" placeholder="Fiyat" required />
+                        </div>
+
+                        <!-- Görsel URL -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Görsel URL</label>
+                            <input asp-for="ImageUrl" id="imageInput" class="form-control" placeholder="https://..." required />
+                        </div>
+
+                        <!-- Diğer Bilgiler -->
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Yatak Odası</label>
+                            <input asp-for="BedRoomCount" class="form-control" type="number" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Banyo</label>
+                            <input asp-for="BathRoomCount" class="form-control" type="number" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Alan (m²)</label>
+                            <input asp-for="Area" class="form-control" type="number" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Kat</label>
+                            <input asp-for="Floor" class="form-control" type="number" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Otopark Sayısı</label>
+                            <input asp-for="ParkingCount" class="form-control" type="number" />
+                        </div>
+
+                        <!-- Görsel Önizleme -->
+                        <div class="col-12 text-center mt-4">
+                            <h6 class="fw-semibold text-primary mb-2"><i class="icon-picture"></i> Güncel Görsel</h6>
+                            <div class="p-2 border rounded bg-light">
+                                <img id="previewImage" src="@Model.ImageUrl" alt="Önizleme"
+                                     class="img-fluid rounded shadow-sm"
+                                     style="max-height:250px; object-fit:cover;" />
+                            </div>
+                        </div>
+
+                        <!-- Güncelle Butonları -->
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-warning px-4">
+                                <i class="icon-check"></i> Güncelle
+                            </button>
+                            <a asp-controller="Product" asp-action="Index" class="btn btn-secondary px-4">
+                                <i class="icon-close"></i> İptal
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Görsel Önizleme -->
+<script>
+    const imageInput = document.getElementById('imageInput');
+    const preview = document.getElementById('previewImage');
+
+    imageInput.addEventListener('input', function () {
+        const url = this.value.trim();
+        if (url.startsWith('http')) {
+            preview.src = url;
+        }
+    });
+</script>

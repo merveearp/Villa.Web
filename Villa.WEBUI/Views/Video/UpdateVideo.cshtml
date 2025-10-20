@@ -1,0 +1,72 @@
+﻿@model UpdateVideoDto
+@{
+    ViewData["Title"] = "Video Güncelle";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+
+        <!-- Başlık -->
+        <div class="row page-titles mx-0 align-items-center justify-content-between">
+            <div class="col-md-6">
+                <div class="welcome-text">
+                    <h4 class="text-primary mb-0">@ViewData["Title"]</h4>
+                    <p class="mb-0">Kayıtlı bir video bağlantısını düzenleyebilirsiniz.</p>
+                </div>
+            </div>
+            <div class="text-end">
+                <a asp-controller="Video" asp-action="Index" class="btn btn-secondary btn-sm">
+                    <i class="icon-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <form asp-controller="Video" asp-action="UpdateVideo" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="row g-3">
+
+                        <!-- Video URL -->
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Video URL</label>
+                            <input asp-for="VideoUrl" class="form-control" placeholder="YouTube embed linkini güncelleyiniz..." />
+                        </div>
+
+                        <!-- Mevcut Önizleme -->
+                        <div class="col-12 text-center mt-3">
+                            <iframe id="previewFrame" src="@Model.VideoUrl"
+                                    class="rounded shadow-sm"
+                                    style="width:400px; height:230px; border:0;" allowfullscreen></iframe>
+                        </div>
+
+                        <!-- Butonlar -->
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-warning px-4">
+                                <i class="icon-check"></i> Güncelle
+                            </button>
+                            <a asp-controller="Video" asp-action="Index" class="btn btn-secondary px-4">
+                                <i class="icon-close"></i> İptal
+                            </a>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dinamik Önizleme Script -->
+<script>
+    const input = document.querySelector('[name="VideoUrl"]');
+    const preview = document.getElementById('previewFrame');
+    input.addEventListener('input', function () {
+        const url = this.value.trim();
+        if (url.includes("youtube.com/embed")) {
+            preview.src = url;
+        }
+    });
+</script>

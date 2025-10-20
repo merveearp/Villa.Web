@@ -1,0 +1,78 @@
+﻿@model UpdateSubHeaderDto
+@{
+    ViewData["Title"] = "Sosyal Medya Güncelle";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+
+        <!-- Başlık -->
+        <div class="row page-titles mx-0 align-items-center justify-content-between">
+            <div class="col-md-6">
+                <div class="welcome-text">
+                    <h4 class="text-primary mb-0">@ViewData["Title"]</h4>
+                    <p class="mb-0">Mevcut sosyal medya bilgilerini düzenleyebilirsiniz.</p>
+                </div>
+            </div>
+            <div class="text-end">
+                <a asp-controller="SubHeader" asp-action="Index" class="btn btn-secondary btn-sm">
+                    <i class="fa fa-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+        </div>
+
+        <!-- Güncelleme Formu -->
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <form asp-action="UpdateSubHeader" method="post">
+                            <input type="hidden" asp-for="Id" />
+
+                            <div class="mb-3">
+                                <label class="form-label">Adres</label>
+                                <input asp-for="Address" class="form-control" placeholder="Adres giriniz" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">E-posta</label>
+                                <input asp-for="Email" class="form-control" type="email" placeholder="E-posta giriniz" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Facebook</label>
+                                <input asp-for="Facebook" class="form-control" placeholder="Facebook linki giriniz" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Twitter</label>
+                                <input asp-for="Twitter" class="form-control" placeholder="Twitter linki giriniz" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">LinkedIn</label>
+                                <input asp-for="Linkedin" class="form-control" placeholder="LinkedIn linki giriniz" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Instagram</label>
+                                <input asp-for="Instagram" class="form-control" placeholder="Instagram linki giriniz" />
+                            </div>
+
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fa fa-save"></i> Güncelle
+                                </button>
+                                <a asp-controller="SubHeader" asp-action="Index" class="btn btn-outline-secondary">
+                                    <i class="fa fa-times"></i> Vazgeç
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

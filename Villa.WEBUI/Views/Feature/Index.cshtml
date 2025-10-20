@@ -1,0 +1,111 @@
+﻿@model List<ResultFeatureDto>
+@{
+    ViewData["Title"] = "Özellikler";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+
+        <!-- ÜST BAŞLIK -->
+        <div class="row page-titles mx-0 align-items-center">
+            <div class="col-sm-6 p-md-0">
+                <div class="welcome-text">
+                    <h4 class="text-primary">@ViewData["Title"]</h4>
+                    <p class="mb-0">Tüm villa veya proje özelliklerini kart görünümüyle yönetin.</p>
+                </div>
+            </div>
+            <div class="text-sm-end">
+                <a asp-controller="Feature" asp-action="CreateFeature" class="btn btn-primary btn-sm">
+                    <i class="icon-plus"></i> Yeni Özellik Ekle
+                </a>
+            </div>
+        </div>
+
+        <!-- ÖZELLİKLER LİSTESİ -->
+        @foreach (var item in Model)
+        {
+            <div class="card shadow-sm border-0 mb-4" style="border-radius:14px; overflow:hidden;">
+                <div class="row g-0 align-items-center">
+
+                    <!-- SOL TARAF - GÖRSEL -->
+                    <div class="col-md-6">
+                        <img src="@item.ImageUrl" alt="@item.Title"
+                             style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+
+                    <!-- SAĞ TARAF - METİN -->
+                    <div class="col-md-6 p-4">
+                        <h4 class="fw-bold">@item.Title</h4>
+                        <p class="text-muted mb-4">@item.SubTitle</p>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3 d-flex align-items-center">
+                                <i class="icon-size-fullscreen text-primary fs-5 me-2"></i>
+                                <div>
+                                    <div class="fw-bold">@item.Square</div>
+                                    <small class="text-muted">Metrekare</small>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3 d-flex align-items-center">
+                                <i class="icon-doc text-primary fs-5 me-2"></i>
+                                <div>
+                                    <div class="fw-bold">@item.Contract</div>
+                                    <small class="text-muted">Sözleşme Durumu</small>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3 d-flex align-items-center">
+                                <i class="icon-credit-card text-primary fs-5 me-2"></i>
+                                <div>
+                                    <div class="fw-bold">@item.Payment</div>
+                                    <small class="text-muted">Ödeme Bilgisi</small>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3 d-flex align-items-center">
+                                <i class="icon-shield text-primary fs-5 me-2"></i>
+                                <div>
+                                    <div class="fw-bold">@item.Safety</div>
+                                    <small class="text-muted">Güvenlik</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-3">
+                            <a asp-controller="Feature" asp-action="UpdateFeature" asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm me-2">
+                                <i class="icon-pencil"></i> Düzenle
+                            </a>
+                            <a href="javascript:void(0)" onclick="deleteValue('@item.Id')"
+                               class="btn btn-danger btn-sm">
+                                <i class="icon-trash"></i> Sil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- SWEETALERT -->
+<script>
+    function deleteValue(id) {
+        Swal.fire({
+            title: "Silmek istediğinize emin misiniz?",
+            text: "Bu işlemi geri alamazsınız!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Evet, sil!",
+            cancelButtonText: "İptal"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "/Feature/DeleteFeature/" + id;
+            }
+        });
+    }
+</script>

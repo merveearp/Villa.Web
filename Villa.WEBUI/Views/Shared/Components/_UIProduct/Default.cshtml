@@ -1,0 +1,72 @@
+﻿@model List<ResultProductDto>
+
+<div class="properties section" id="properties">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 offset-lg-4">
+                <div class="section-heading text-center">
+                    <h6>| Mülkiyetlerimiz </h6>
+                    <h2>Beğeneceğiniz En İyi Evi Sizin İçin Sunuyoruz.</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="item">
+                        <a href="#"><img src="@item.ImageUrl" alt="@item.Title" class="img-fluid"></a>
+                        <span class="category">@item.Category</span>
+                        <h6>@item.Price ₺</h6>
+                        <h4>@item.Title</h4>
+                        <ul>
+                            <li>Yatak Odası: <span>@item.BedRoomCount</span></li>
+                            <li>Banyo: <span>@item.BathRoomCount</span></li>
+                            <li>Metrekare: <span>@item.Area m²</span></li>
+                            <li>Kat: <span>@item.Floor</span></li>
+                            <li>Otopark: <span>@item.ParkingCount</span></li>
+                        </ul>
+                        <div class="main-button">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#productModal_@item.Id">Detayları İnceleyin</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal -->
+                <div class="modal fade" id="productModal_@item.Id" tabindex="-1" aria-labelledby="productModalLabel_@item.Id" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="productModalLabel_@item.Id">@item.Title</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <img src="@item.ImageUrl" alt="@item.Title" class="img-fluid rounded">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6 class="text-muted">@item.Category</h6>
+                                        <h4 class="text-primary mb-3">@item.Price ₺</h4>
+                                        <ul class="list-unstyled">
+                                            <li><strong>Yatak Odası:</strong> @item.BedRoomCount</li>
+                                            <li><strong>Banyo:</strong> @item.BathRoomCount</li>
+                                            <li><strong>Metrekare:</strong> @item.Area m²</li>
+                                            <li><strong>Kat:</strong> @item.Floor</li>
+                                            <li><strong>Otopark:</strong> @item.ParkingCount</li>
+                                        </ul>
+                                       
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">                                
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

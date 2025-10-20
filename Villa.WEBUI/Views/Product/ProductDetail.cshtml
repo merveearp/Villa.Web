@@ -1,0 +1,73 @@
+﻿@model UpdateProductDto
+@{
+    ViewData["Title"] = "Mülkiyet Detayı";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="content-body">
+    <div class="container-fluid">
+
+        <!-- Başlık -->
+        <div class="row page-titles mx-0 align-items-center">
+            <div class="col-sm-6 p-md-0">
+                <div class="welcome-text">
+                    <h4 class="text-primary">@ViewData["Title"]</h4>
+                    <p class="mb-0">Seçilen mülkiyetin detay bilgilerini görüntüleyin.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 text-sm-end">
+                <a asp-controller="Product" asp-action="Index" class="btn btn-secondary btn-sm">
+                    <i class="icon-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+        </div>
+
+        <!-- Detay Alanı -->
+        <div class="card shadow-sm border-0 p-4" style="border-radius:14px;">
+            <div class="row align-items-start">
+
+                <!-- Sol Taraf: Görsel -->
+                <div class="col-lg-6 col-md-12 mb-4 mb-lg-0 text-center">
+                    <img src="@Model.ImageUrl" alt="@Model.Title"
+                         class="img-fluid rounded shadow-sm"
+                         style="max-height:400px; width:100%; object-fit:cover; border-radius:10px;" />
+                </div>
+
+                <!-- Sağ Taraf: Bilgiler -->
+                <div class="col-lg-6 col-md-12">
+                    <h4 class="fw-bold text-dark mb-3">@Model.Title</h4>
+                    <p class="text-muted mb-2"><i class="icon-folder-alt text-primary"></i> Kategori: @Model.Category</p>
+                    <p class="fw-semibold text-success mb-4">
+                        <i class="icon-wallet"></i> Fiyat: @Model.Price ₺
+                    </p>
+
+                    <table class="table table-bordered small">
+                        <tbody>
+                            <tr>
+                                <th class="bg-light" style="width:40%">Yatak Odası</th>
+                                <td>@Model.BedRoomCount</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Banyo</th>
+                                <td>@Model.BathRoomCount</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Alan (m²)</th>
+                                <td>@Model.Area</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Kat</th>
+                                <td>@Model.Floor</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Otopark Sayısı</th>
+                                <td>@Model.ParkingCount</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
